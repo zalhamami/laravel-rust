@@ -1,0 +1,22 @@
+# Build artifacts and dependencies
+target
+node_modules
+
+# Redirects Cargo's build dir; keep it out of the image so the binary lands in /app/target
+.cargo
+
+# Vite dev/build output: the image builds its own assets
+public/build
+public/hot
+bootstrap/ssr
+.vite
+
+# Local secrets and state: configuration comes from the environment
+.env
+storage
+
+# Repository metadata
+.git
+.gitignore
+.github
+.agents
