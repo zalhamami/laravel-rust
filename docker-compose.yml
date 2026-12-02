@@ -3,12 +3,12 @@
 x-app-environment: &app-environment
     APP_NAME: Laravel
     APP_ENV: production
-    APP_DEBUG: "false"
-    APP_KEY: "base64:yN9UwOWDTBnomeNPK1ZwKlCuQNOzW35qJM3Soxr+tdQ="
+    APP_DEBUG: 'false'
+    APP_KEY: 'base64:yN9UwOWDTBnomeNPK1ZwKlCuQNOzW35qJM3Soxr+tdQ='
     APP_URL: http://localhost:8000
     DATABASE_URL: postgres://postgres@db:5432/laravel
     SERVER_HOST: 0.0.0.0
-    SERVER_PORT: "8000"
+    SERVER_PORT: '8000'
     SESSION_DRIVER: database
     CACHE_STORE: database
     QUEUE_CONNECTION: database
@@ -24,12 +24,12 @@ services:
             # Postgres 18 keeps data in a version-specific subdirectory, so mount the parent.
             - db-data:/var/lib/postgresql
         healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U postgres -d laravel"]
+            test: ['CMD-SHELL', 'pg_isready -U postgres -d laravel']
             interval: 2s
             timeout: 5s
             retries: 15
         ports:
-            - "5432:5432"
+            - '5432:5432'
 
     app:
         build: .
@@ -38,13 +38,13 @@ services:
         environment:
             <<: *app-environment
         ports:
-            - "8000:8000"
+            - '8000:8000'
         depends_on:
             db:
                 condition: service_healthy
         healthcheck:
             # /up answers once the server is up, which is after the migrations have run.
-            test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8000/up || exit 1"]
+            test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:8000/up || exit 1']
             interval: 3s
             timeout: 3s
             retries: 20
@@ -52,7 +52,7 @@ services:
 
     queue:
         build: .
-        command: ["./laravel-rust", "queue:work"]
+        command: ['./laravel-rust', 'queue:work']
         environment:
             <<: *app-environment
         depends_on:
